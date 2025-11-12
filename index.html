@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розумний агрегатор українських новин</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-color-scheme="dark">
+    <!-- Main Page -->
+    <div id="main-page" class="page active">
+        <header class="main-header">
+            <div class="container">
+                <h1 class="main-title">Розумний агрегатор українських новин</h1>
+                <p class="main-subtitle">ШІ-аналіз для фільтрації новинного контенту</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h2>Система розумної фільтрації новин</h2>
+                        
+                        <!-- Main CTA Button -->
+                        <button class="btn-hero" id="go-to-news">
+                            <span class="btn-hero-text">Переглянути новини</span>
+                            <span class="btn-hero-icon">→</span>
+                        </button>
+                        
+                        <!-- Negativity Index Card -->
+                        <div class="negativity-index-card">
+                            <div class="negativity-glass">
+                                <h3>Індекс негативності</h3>
+                                <div class="negativity-display">
+                                    <div class="negativity-number" id="negativity-number">4.2</div>
+                                    <div class="negativity-scale">/ 10</div>
+                                </div>
+                                <div class="negativity-bar">
+                                    <div class="negativity-progress" id="negativity-progress" style="width: 42%"></div>
+                                </div>
+                                <div class="negativity-interpretation" id="negativity-interpretation">
+                                    Помірний рівень негативності
+                                </div>
+                                <div class="negativity-trend" id="negativity-trend">
+                                    <span class="trend-arrow trend-down">↓</span>
+                                    <span class="trend-text">Тенденція до зниження</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="hero-description">
+                            Наш додаток використовує штучний інтелект для аналізу та фільтрації українських новин. 
+                            Ми допомагаємо вам отримувати тільки релевантну інформацію, контролювати рівень негативності 
+                            та знаходити найважливіші події дня.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="features-section">
+                    <h3>Можливості системи</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🤖</div>
+                            <h4>ШІ-аналіз тональності</h4>
+                            <p>Оцінка емоційного забарвлення новин від 1 до 10 балів</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h4>Розумна фільтрація</h4>
+                            <p>Налаштування показу за категоріями, джерелами та тональністю</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h4>Статистика</h4>
+                            <p>Візуалізація розподілу новин та аналітика контенту</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- News Page -->
+    <div id="news-page" class="page">
+        <header class="news-header">
+            <div class="container">
+                <div class="header-content">
+                    <button class="btn btn--outline" id="back-to-main">← Головна</button>
+                    <h1>Українські новини</h1>
+                    <div class="theme-toggle">
+                        <button class="btn btn--outline" id="theme-toggle">☀️</button>
+                    </div>
+                </div>
+                
+                <div class="search-section">
+                    <input type="text" class="form-control" id="search-input" placeholder="Пошук новин...">
+                    <div class="sort-controls">
+                        <label for="sort-select">Сортувати за:</label>
+                        <select class="form-control" id="sort-select">
+                            <option value="timestamp">Часом публікації</option>
+                            <option value="relevance">Релевантністю</option>
+                            <option value="negativity">Рівнем негативності</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="news-main">
+            <div class="container">
+                <div class="news-layout">
+                    <!-- Left Panel - Filters -->
+                    <aside class="filters-panel">
+                        <div class="filters-header">
+                            <h3>Фільтри</h3>
+                            <button class="btn btn--sm btn--outline" id="reset-filters">Скинути</button>
+                        </div>
+
+                        <!-- Negativity Filter -->
+                        <div class="filter-group">
+                            <label class="filter-label">Максимальний рівень негативності: <span id="negativity-value">10</span></label>
+                            <input type="range" class="negativity-slider" id="negativity-slider" 
+                                   min="1" max="10" value="10">
+                        </div>
+
+                        <!-- Categories Filter -->
+                        <div class="filter-group">
+                            <label class="filter-label">Категорії:</label>
+                            <div class="checkbox-group" id="categories-filter">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Політика" checked>
+                                    <span>Політика</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Економіка" checked>
+                                    <span>Економіка</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Війна та оборона" checked>
+                                    <span>Війна та оборона</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Надзвичайні ситуації" checked>
+                                    <span>Надзвичайні ситуації</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Спорт" checked>
+                                    <span>Спорт</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Технології та інновації" checked>
+                                    <span>Технології</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Культура та суспільство" checked>
+                                    <span>Культура</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Здоров'я" checked>
+                                    <span>Здоров'я</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="Соціальні питання" checked>
+                                    <span>Соціальні питання</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Source Tiers Filter -->
+                        <div class="filter-group">
+                            <label class="filter-label">Джерела:</label>
+                            <div class="checkbox-group" id="tiers-filter">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="1" checked>
+                                    <span>Tier 1</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="2" checked>
+                                    <span>Tier 2</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="regional" checked>
+                                    <span>Регіональні</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sentiment Filter -->
+                        <div class="filter-group">
+                            <label class="filter-label">Тональність:</label>
+                            <div class="radio-group" id="sentiment-filter">
+                                <label class="radio-item">
+                                    <input type="radio" name="sentiment" value="all" checked>
+                                    <span>Всі</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="sentiment" value="позитивна">
+                                    <span>Позитивні</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="sentiment" value="нейтральна">
+                                    <span>Нейтральні</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="sentiment" value="негативна">
+                                    <span>Негативні</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn--primary btn--full-width" id="save-settings">
+                            Зберегти налаштування
+                        </button>
+                    </aside>
+
+                    <!-- Center - News List -->
+                    <section class="news-content">
+                        <div class="news-header-info">
+                            <span id="filtered-count">10 новин знайдено</span>
+                            <button class="btn btn--sm btn--outline" id="export-news">Експорт</button>
+                        </div>
+                        <div class="news-grid" id="news-grid">
+                            <!-- News items will be populated by JavaScript -->
+                        </div>
+                    </section>
+
+                    <!-- Right Panel - Statistics -->
+                    <aside class="stats-panel">
+                        <h3>Статистика</h3>
+                        
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="categories-chart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container" style="position: relative; height: 200px;">
+                            <canvas id="negativity-chart"></canvas>
+                        </div>
+
+                        <div class="top-sources">
+                            <h4>Топ-5 джерел</h4>
+                            <div id="top-sources-list">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
